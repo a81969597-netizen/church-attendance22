@@ -1,0 +1,28 @@
+# Fly.io deployment for the church attendance app.
+# 1) fly launch --no-deploy      (or: fly apps create <name>)
+# 2) fly volumes create attendance_data --size 1 --region fra
+# 3) fly deploy
+app = "church-attendance"
+primary_region = "fra"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DATA_DIR = "/data"
+  TZ = "Africa/Cairo"
+
+[mounts]
+  source = "attendance_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
